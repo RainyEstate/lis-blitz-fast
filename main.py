@@ -11,12 +11,17 @@ def solve(data):
         n = next(it)
         tails = []
         append = tails.append
+        last = None
         for _ in range(n):
             x = next(it)
-            if not tails or x > tails[-1]:
+            if last is None or x > last:
                 append(x)
+                last = x
             else:
-                tails[bl(tails, x)] = x
+                j = bl(tails, x)
+                tails[j] = x
+                if j == len(tails) - 1:
+                    last = x
         out.append(str(len(tails)))
     return "\n".join(out) + "\n"
 
