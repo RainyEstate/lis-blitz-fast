@@ -4,16 +4,17 @@ from bisect import bisect_left
 
 def solve(data):
     it = iter(data)
-    t = next(it)
+    nxt = it.__next__
+    t = nxt()
     out = []
     bl = bisect_left
     for _ in range(t):
-        n = next(it)
+        n = nxt()
         tails = []
         append = tails.append
         last = None
         for _ in range(n):
-            x = next(it)
+            x = nxt()
             if last is None or x > last:
                 append(x)
                 last = x
